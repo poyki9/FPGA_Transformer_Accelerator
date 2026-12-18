@@ -1,0 +1,721 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 08-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 10:51:46 2026
+# Process ID         : 189846
+# Current directory  : /home/poy/fpga_transformer
+# Command line       : vivado -mode batch -source synth_transformer.tcl -tclargs xc7a35tcpg236-1 design_files.f 10.000
+# Log file           : /home/poy/fpga_transformer/vivado.log
+# Journal file       : /home/poy/fpga_transformer/vivado.jou
+# Running On         : kids-playground
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
+# CPU Frequency      : 5568.877 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 64948 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 73538 MB
+# Available Virtual  : 61082 MB
+#-----------------------------------------------------------
+source synth_transformer.tcl
+# if {$argc != 3} {
+#     error "Usage: -tclargs FULL_FPGA_PART DESIGN_FILES CLOCK_PERIOD_NS"
+# }
+# lassign $argv part manifest period_ns
+# set top Transformer_Block_Top
+# set manifest [file normalize $manifest]
+# if {![regexp {^[0-9]+(\.[0-9]+)?$} $period_ns] ||
+#     [scan $period_ns %f period] != 1 || $period <= 0} {
+#     error "Clock period must be a positive decimal number in ns"
+# }
+# set fd [open $manifest r]
+# set lines [split [read $fd] "\n"]
+# close $fd
+# set root [file dirname $manifest]
+# set sources {}
+# set missing {}
+# set line_number 0
+# foreach line $lines {
+#     incr line_number
+#     set entry [string trim $line]
+#     if {$entry eq "" || [string index $entry 0] eq "#"} {
+#         continue
+#     }
+#     if {[string tolower [file extension $entry]] ni {.v .sv}} {
+#         error "Manifest line $line_number: expected a .v or .sv source path"
+#     }
+#     set path [file normalize [file join $root $entry]]
+#     if {![file isfile $path]} {
+#         lappend missing "  line $line_number: $entry"
+#     }
+#     if {$path in $sources} {
+#         error "Manifest line $line_number: duplicate source $entry"
+#     }
+#     lappend sources $path
+# }
+# if {[llength $missing] > 0} {
+#     error "Fix these missing paths in $manifest:\n[join $missing \n]"
+# }
+# if {[llength $sources] == 0} {
+#     error "No RTL sources in $manifest"
+# }
+# cd $root
+# set out [file join $root synth_results]
+# file mkdir $out
+# read_verilog -sv $sources
+# set xdc [file join $out transformer_clock.xdc]
+# set fd [open $xdc w]
+# puts $fd [format {create_clock -name core_clk -period %s [get_ports clk]} $period]
+# close $fd
+# read_xdc $xdc
+# synth_design -top $top -part $part -mode out_of_context -flatten_hierarchy rebuilt
+Command: synth_design -top Transformer_Block_Top -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy rebuilt
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 189976
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2366.852 ; gain = 518.062 ; free physical = 15746 ; free virtual = 56922
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'Transformer_Block_Top' [/home/poy/fpga_transformer/Transformer_Block_Top.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Attention_Norm_Top' [/home/poy/fpga_transformer/Attention_Norm_Top.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'Attention_Residual_Top' [/home/poy/fpga_transformer/Residual_Add_4x4.sv:24]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'Attention_Output_Top' [/home/poy/fpga_transformer/Attention_Output_Top.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'Single_Head_Attention_Top' [/home/poy/fpga_transformer/Single_Head_Attention_Top.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'Attention_Weights_Top' [/home/poy/fpga_transformer/Attention_Weights_top.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'Attention_Frontend' [/home/poy/fpga_transformer/Attention_Frontend.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'QKV_Requantization' [/home/poy/fpga_transformer/QKV_Requantization.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'requantizer' [/home/poy/fpga_transformer/Requantization.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6155] done synthesizing module 'requantizer' (0#1) [/home/poy/fpga_transformer/Requantization.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'QKV_Projection_4x4' [/home/poy/fpga_transformer/QKV_Projection.v:906]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/poy/fpga_transformer/QKV_Projection.v:1276]
+INFO: [Synth 8-6157] synthesizing module 'Matrix_Mult_4x4' [/home/poy/fpga_transformer/QKV_Projection.v:412]
+INFO: [Synth 8-6157] synthesizing module 'Dot_Product_4' [/home/poy/fpga_transformer/QKV_Projection.v:35]
+INFO: [Synth 8-226] default block is never used [/home/poy/fpga_transformer/QKV_Projection.v:90]
+INFO: [Synth 8-6157] synthesizing module 'MAC_Unit' [/home/poy/fpga_transformer/QKV_Projection.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MAC_Unit' (0#1) [/home/poy/fpga_transformer/QKV_Projection.v:3]
+INFO: [Synth 8-226] default block is never used [/home/poy/fpga_transformer/QKV_Projection.v:141]
+INFO: [Synth 8-6155] done synthesizing module 'Dot_Product_4' (0#1) [/home/poy/fpga_transformer/QKV_Projection.v:35]
+INFO: [Synth 8-6155] done synthesizing module 'Matrix_Mult_4x4' (0#1) [/home/poy/fpga_transformer/QKV_Projection.v:412]
+INFO: [Synth 8-6155] done synthesizing module 'QKV_Projection_4x4' (0#1) [/home/poy/fpga_transformer/QKV_Projection.v:906]
+INFO: [Synth 8-6155] done synthesizing module 'QKV_Requantization' (0#1) [/home/poy/fpga_transformer/QKV_Requantization.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Attention_Scores' [/home/poy/fpga_transformer/AttentionScore.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Scores' (0#1) [/home/poy/fpga_transformer/AttentionScore.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Frontend' (0#1) [/home/poy/fpga_transformer/Attention_Frontend.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Score_Scale_4x4' [/home/poy/fpga_transformer/Score_Scale.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Score_Scale_4x4' (0#1) [/home/poy/fpga_transformer/Score_Scale.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Softmax_Matrix_4x4' [/home/poy/fpga_transformer/Softmax_Matrix.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Softmax_Row_4' [/home/poy/fpga_transformer/Softmax_Row_4.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Softmax_Weight_Divider' [/home/poy/fpga_transformer/Softmax_Weight_Divider.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Softmax_Weight_Divider' (0#1) [/home/poy/fpga_transformer/Softmax_Weight_Divider.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Softmax_Row_4' (0#1) [/home/poy/fpga_transformer/Softmax_Row_4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Softmax_Matrix_4x4' (0#1) [/home/poy/fpga_transformer/Softmax_Matrix.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Weights_Top' (0#1) [/home/poy/fpga_transformer/Attention_Weights_top.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Attention_Context_4x4' [/home/poy/fpga_transformer/Attention_Context.sv:10]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Context_4x4' (0#1) [/home/poy/fpga_transformer/Attention_Context.sv:10]
+INFO: [Synth 8-6155] done synthesizing module 'Single_Head_Attention_Top' (0#1) [/home/poy/fpga_transformer/Single_Head_Attention_Top.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Output_Projection_4x4' [/home/poy/fpga_transformer/Output_Projection_4x4.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6155] done synthesizing module 'Output_Projection_4x4' (0#1) [/home/poy/fpga_transformer/Output_Projection_4x4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Output_Top' (0#1) [/home/poy/fpga_transformer/Attention_Output_Top.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Residual_Add_4x4' [/home/poy/fpga_transformer/Residual_Add_4x4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Residual_Add_4x4' (0#1) [/home/poy/fpga_transformer/Residual_Add_4x4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Residual_Top' (0#1) [/home/poy/fpga_transformer/Residual_Add_4x4.sv:24]
+INFO: [Synth 8-6157] synthesizing module 'LayerNorm_Matrix_4x4' [/home/poy/fpga_transformer/LayerNorm_Matrix_4x4.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'LayerNorm_Row_4' [/home/poy/fpga_transformer/LayerNorm_Row_4.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Integer_Sqrt_64' [/home/poy/fpga_transformer/Integer_Sqrt_64.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Integer_Sqrt_64' (0#1) [/home/poy/fpga_transformer/Integer_Sqrt_64.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'LayerNorm_Divider' [/home/poy/fpga_transformer/LayerNorm_Divider.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'LayerNorm_Divider' (0#1) [/home/poy/fpga_transformer/LayerNorm_Divider.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'LayerNorm_Row_4' (0#1) [/home/poy/fpga_transformer/LayerNorm_Row_4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'LayerNorm_Matrix_4x4' (0#1) [/home/poy/fpga_transformer/LayerNorm_Matrix_4x4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Attention_Norm_Top' (0#1) [/home/poy/fpga_transformer/Attention_Norm_Top.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'Feed_Forward_4x4' [/home/poy/fpga_transformer/Feed_Forward_4x4.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6157] synthesizing module 'FFN_Linear_4x4' [/home/poy/fpga_transformer/FFN_Linear_4x4.sv:3]
+	Parameter SHIFT bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-6155] done synthesizing module 'FFN_Linear_4x4' (0#1) [/home/poy/fpga_transformer/FFN_Linear_4x4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Feed_Forward_4x4' (0#1) [/home/poy/fpga_transformer/Feed_Forward_4x4.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'Transformer_Block_Top' (0#1) [/home/poy/fpga_transformer/Transformer_Block_Top.sv:3]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2551.820 ; gain = 703.031 ; free physical = 15513 ; free virtual = 56691
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2566.664 ; gain = 717.875 ; free physical = 15513 ; free virtual = 56690
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2566.664 ; gain = 717.875 ; free physical = 15513 ; free virtual = 56690
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2566.664 ; gain = 0.000 ; free physical = 15510 ; free virtual = 56687
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/poy/fpga_transformer/synth_results/transformer_clock.xdc]
+Finished Parsing XDC File [/home/poy/fpga_transformer/synth_results/transformer_clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2674.402 ; gain = 0.000 ; free physical = 15500 ; free virtual = 56677
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.06 . Memory (MB): peak = 2674.438 ; gain = 0.000 ; free physical = 15499 ; free virtual = 56677
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2674.438 ; gain = 825.648 ; free physical = 15506 ; free virtual = 56684
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2682.406 ; gain = 833.617 ; free physical = 15506 ; free virtual = 56684
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2682.406 ; gain = 833.617 ; free physical = 15506 ; free virtual = 56684
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Dot_Product_4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Matrix_Mult_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'QKV_Projection_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Attention_Frontend'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Softmax_Weight_Divider'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Softmax_Row_4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Softmax_Matrix_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Attention_Weights_Top'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Single_Head_Attention_Top'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Output_Projection_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Attention_Output_Top'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Attention_Residual_Top'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Integer_Sqrt_64'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'LayerNorm_Divider'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'LayerNorm_Matrix_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Attention_Norm_Top'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'FFN_Linear_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Feed_Forward_4x4'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Transformer_Block_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0001 |                               00
+                   CLEAR |                             0010 |                               01
+                     RUN |                             0100 |                               10
+                    DONE |                             1000 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'Dot_Product_4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+               START_DOT |                              001 |                              001
+                WAIT_DOT |                              010 |                              010
+                   STORE |                              011 |                              011
+                    DONE |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Matrix_Mult_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0100 |                             0000
+                 START_Q |                             0110 |                             0001
+                  WAIT_Q |                             0011 |                             0010
+                 STORE_Q |                             0000 |                             0011
+                 START_K |                             0001 |                             0100
+                  WAIT_K |                             0010 |                             0101
+                 STORE_K |                             1010 |                             0110
+                 START_V |                             0111 |                             0111
+                  WAIT_V |                             1000 |                             1000
+                 STORE_V |                             1001 |                             1001
+                    DONE |                             0101 |                             1010
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'QKV_Projection_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+               START_QKV |                              001 |                              001
+                WAIT_QKV |                              010 |                              010
+         START_ATTENTION |                              011 |                              011
+          WAIT_ATTENTION |                              100 |                              100
+                    DONE |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Attention_Frontend'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              001 |                               00
+                  DIVIDE |                              010 |                               01
+                    DONE |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'Softmax_Weight_Divider'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                             0000
+                FIND_MAX |                              001 |                             0001
+            SUBTRACT_MAX |                              010 |                             0010
+              LOOKUP_EXP |                              011 |                             0011
+                 SUM_EXP |                              100 |                             0100
+        START_WEIGHT_DIV |                              101 |                             0101
+         WAIT_WEIGHT_DIV |                              110 |                             0110
+                    DONE |                              111 |                             0111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Softmax_Row_4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+               START_ROW |                              001 |                              001
+                WAIT_ROW |                              010 |                              010
+               STORE_ROW |                              011 |                              011
+                    DONE |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Softmax_Matrix_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+          START_FRONTEND |                              001 |                              001
+           WAIT_FRONTEND |                              010 |                              010
+           START_SOFTMAX |                              011 |                              011
+            WAIT_SOFTMAX |                              100 |                              100
+                    DONE |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Attention_Weights_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+           START_WEIGHTS |                              001 |                              001
+            WAIT_WEIGHTS |                              010 |                              010
+           START_CONTEXT |                              011 |                              011
+            WAIT_CONTEXT |                              100 |                              100
+                    DONE |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Single_Head_Attention_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+              START_MULT |                              001 |                              001
+               WAIT_MULT |                              010 |                              010
+            STORE_OUTPUT |                              011 |                              011
+                    DONE |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Output_Projection_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+         START_ATTENTION |                              001 |                              001
+          WAIT_ATTENTION |                              010 |                              010
+        START_PROJECTION |                              011 |                              011
+         WAIT_PROJECTION |                              100 |                              100
+                  iSTATE |                              101 |                              101
+*
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Attention_Output_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+         START_ATTENTION |                              001 |                              001
+          WAIT_ATTENTION |                              010 |                              010
+          STORE_RESIDUAL |                              011 |                              011
+                    DONE |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Attention_Residual_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              001 |                               00
+               CALCULATE |                              010 |                               01
+                    DONE |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'Integer_Sqrt_64'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                               00 |                               00
+                  DIVIDE |                               01 |                               01
+                    DONE |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'LayerNorm_Divider'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+               START_ROW |                              001 |                              001
+                WAIT_ROW |                              010 |                              010
+               STORE_ROW |                              011 |                              011
+                    DONE |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'LayerNorm_Matrix_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+         START_ATTENTION |                              001 |                              001
+          WAIT_ATTENTION |                              010 |                              010
+              START_NORM |                              011 |                              011
+               WAIT_NORM |                              100 |                              100
+            STORE_OUTPUT |                              101 |                              101
+                    DONE |                              110 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Attention_Norm_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+              START_MULT |                              001 |                              001
+               WAIT_MULT |                              010 |                              010
+            STORE_OUTPUT |                              011 |                              011
+                    DONE |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'FFN_Linear_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+           START_LINEAR1 |                              001 |                              001
+            WAIT_LINEAR1 |                              010 |                              010
+           START_LINEAR2 |                              011 |                              011
+            WAIT_LINEAR2 |                              100 |                              100
+            STORE_OUTPUT |                              101 |                              101
+                    DONE |                              110 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Feed_Forward_4x4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                        000010000 |                             0000
+    START_ATTENTION_NORM |                        000100000 |                             0001
+     WAIT_ATTENTION_NORM |                        000001000 |                             0010
+               START_FFN |                        000000001 |                             0011
+                WAIT_FFN |                        000000010 |                             0100
+             START_NORM2 |                        000000100 |                             0101
+              WAIT_NORM2 |                        100000000 |                             0110
+            STORE_OUTPUT |                        001000000 |                             0111
+                    DONE |                        010000000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'Transformer_Block_Top'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2682.406 ; gain = 833.617 ; free physical = 15483 ; free virtual = 56662
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   66 Bit       Adders := 2     
+	   3 Input   33 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 10    
+	   2 Input   32 Bit       Adders := 34    
+	   4 Input   32 Bit       Adders := 2     
+	   2 Input   24 Bit       Adders := 2     
+	   3 Input   20 Bit       Adders := 1     
+	   2 Input   20 Bit       Adders := 2     
+	   4 Input   18 Bit       Adders := 1     
+	   2 Input   15 Bit       Adders := 2     
+	   2 Input    9 Bit       Adders := 32    
+	   2 Input    6 Bit       Adders := 2     
+	   2 Input    5 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 24    
++---Registers : 
+	               66 Bit    Registers := 2     
+	               64 Bit    Registers := 4     
+	               33 Bit    Registers := 4     
+	               32 Bit    Registers := 95    
+	               24 Bit    Registers := 4     
+	               20 Bit    Registers := 4     
+	               18 Bit    Registers := 3     
+	               16 Bit    Registers := 40    
+	                9 Bit    Registers := 1     
+	                8 Bit    Registers := 1041  
+	                7 Bit    Registers := 8     
+	                6 Bit    Registers := 2     
+	                5 Bit    Registers := 2     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 24    
+	                1 Bit    Registers := 4     
++---Muxes : 
+	   2 Input   66 Bit        Muxes := 2     
+	   3 Input   66 Bit        Muxes := 2     
+	   3 Input   64 Bit        Muxes := 2     
+	   4 Input   33 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 8     
+	   4 Input   32 Bit        Muxes := 4     
+	   6 Input   32 Bit        Muxes := 1     
+	   3 Input   32 Bit        Muxes := 6     
+	   2 Input   24 Bit        Muxes := 2     
+	   3 Input   24 Bit        Muxes := 4     
+	  15 Input   20 Bit        Muxes := 2     
+	   2 Input   18 Bit        Muxes := 1     
+	   3 Input   18 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 2     
+	   4 Input   16 Bit        Muxes := 6     
+	   4 Input   11 Bit        Muxes := 2     
+	   3 Input    9 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 278   
+	   4 Input    8 Bit        Muxes := 83    
+	   3 Input    8 Bit        Muxes := 1     
+	   4 Input    7 Bit        Muxes := 2     
+	   3 Input    6 Bit        Muxes := 2     
+	   3 Input    5 Bit        Muxes := 2     
+	  11 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 4     
+	   5 Input    3 Bit        Muxes := 12    
+	   2 Input    3 Bit        Muxes := 13    
+	   6 Input    3 Bit        Muxes := 5     
+	   3 Input    3 Bit        Muxes := 3     
+	   8 Input    3 Bit        Muxes := 1     
+	   7 Input    3 Bit        Muxes := 2     
+	   4 Input    2 Bit        Muxes := 5     
+	   2 Input    2 Bit        Muxes := 11    
+	   5 Input    2 Bit        Muxes := 13    
+	   8 Input    2 Bit        Muxes := 1     
+	   6 Input    2 Bit        Muxes := 3     
+	   3 Input    2 Bit        Muxes := 2     
+	  15 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 133   
+	   4 Input    1 Bit        Muxes := 110   
+	   5 Input    1 Bit        Muxes := 128   
+	  11 Input    1 Bit        Muxes := 4     
+	   6 Input    1 Bit        Muxes := 32    
+	   3 Input    1 Bit        Muxes := 25    
+	   8 Input    1 Bit        Muxes := 14    
+	  15 Input    1 Bit        Muxes := 30    
+	   7 Input    1 Bit        Muxes := 6     
+	   9 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP accumulator0, operation Mode is: C+A*B.
+DSP Report: operator accumulator0 is absorbed into DSP accumulator0.
+DSP Report: operator product is absorbed into DSP accumulator0.
+DSP Report: Generating DSP square_sum0, operation Mode is: C+(A*B)'.
+DSP Report: register square_reg_reg is absorbed into DSP square_sum0.
+DSP Report: operator centered_square is absorbed into DSP square_sum0.
+DSP Report: operator square_sum0 is absorbed into DSP square_sum0.
+DSP Report: Generating DSP square_sum0, operation Mode is: C+(A*B)'.
+DSP Report: register square_reg_reg is absorbed into DSP square_sum0.
+DSP Report: operator centered_square is absorbed into DSP square_sum0.
+DSP Report: operator square_sum0 is absorbed into DSP square_sum0.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2741.477 ; gain = 892.688 ; free physical = 15364 ; free virtual = 56543
+---------------------------------------------------------------------------------
+ Sort Area is Attention_Norm_Top__GC0 square_sum0_2 : 0 0 : 991 991 : Used 1 time 0
+ Sort Area is Transformer_Block_Top__GC0 square_sum0_4 : 0 0 : 991 991 : Used 1 time 0
+ Sort Area is Attention_Output_Top__GB0 accumulator0_0 : 0 0 : 965 965 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++--------------+------------+---------------+----------------+
+|Module Name   | RTL Object | Depth x Width | Implemented As | 
++--------------+------------+---------------+----------------+
+|Softmax_Row_4 | exp_lookup | 256x16        | LUT            | 
+|Softmax_Row_4 | exp_lookup | 256x16        | LUT            | 
++--------------+------------+---------------+----------------+
+
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++----------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name           | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Attention_Context_4x4 | C+A*B       | 17     | 8      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|LayerNorm_Row_4       | C+(A*B)'    | 11     | 11     | 20     | -      | 20     | 0    | 0    | 0    | -    | -     | 1    | 0    | 
+|LayerNorm_Row_4       | C+(A*B)'    | 11     | 11     | 20     | -      | 20     | 0    | 0    | 0    | -    | -     | 1    | 0    | 
++----------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 2791.477 ; gain = 942.688 ; free physical = 15316 ; free virtual = 56495
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 2926.500 ; gain = 1077.711 ; free physical = 15175 ; free virtual = 56356
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 2945.844 ; gain = 1097.055 ; free physical = 15179 ; free virtual = 56356
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15125 ; free virtual = 56301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15125 ; free virtual = 56301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15110 ; free virtual = 56287
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15110 ; free virtual = 56287
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15105 ; free virtual = 56282
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15105 ; free virtual = 56282
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++----------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name           | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Attention_Context_4x4 | C'+A*B      | 9      | 18     | 48     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|LayerNorm_Row_4       | C'+(A*B)'   | 30     | 18     | 20     | -      | 20     | 0    | 0    | 1    | -    | -     | 1    | 0    | 
+|LayerNorm_Row_4       | C'+(A*B)'   | 30     | 18     | 20     | -      | 20     | 0    | 0    | 1    | -    | -     | 1    | 0    | 
++----------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |CARRY4  |  1266|
+|2     |DSP48E1 |     3|
+|4     |LUT1    |   303|
+|5     |LUT2    |  6449|
+|6     |LUT3    |  1276|
+|7     |LUT4    |   627|
+|8     |LUT5    |   325|
+|9     |LUT6    |  1484|
+|10    |MUXF7   |    49|
+|11    |MUXF8   |    17|
+|12    |FDRE    | 14358|
+|13    |FDSE    |    10|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3042.656 ; gain = 1193.867 ; free physical = 15105 ; free virtual = 56282
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 3042.656 ; gain = 1086.094 ; free physical = 15103 ; free virtual = 56280
+Synthesis Optimization Complete : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3042.664 ; gain = 1193.867 ; free physical = 15103 ; free virtual = 56280
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3042.664 ; gain = 0.000 ; free physical = 15257 ; free virtual = 56434
+INFO: [Netlist 29-17] Analyzing 1335 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/poy/fpga_transformer/synth_results/transformer_clock.xdc]
+Finished Parsing XDC File [/home/poy/fpga_transformer/synth_results/transformer_clock.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3098.684 ; gain = 0.000 ; free physical = 15256 ; free virtual = 56433
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 6b646732
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+110 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:35 ; elapsed = 00:00:35 . Memory (MB): peak = 3098.719 ; gain = 1387.203 ; free physical = 15258 ; free virtual = 56435
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2548.997; main = 2420.069; forked = 337.086
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4054.070; main = 3098.688; forked = 1037.223
+# if {[llength [get_clocks -quiet core_clk]] == 0} {
+#     error "Clock core_clk was not found after synthesis"
+# }
+# report_utilization -file [file join $out utilization.rpt]
+# report_utilization -hierarchical -file [file join $out utilization_hierarchical.rpt]
+# report_timing_summary -file [file join $out timing_summary.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+# report_timing -max_paths 10 -file [file join $out critical_paths.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+# write_checkpoint -force [file join $out transformer_post_synth.dcp]
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3130.699 ; gain = 0.000 ; free physical = 15239 ; free virtual = 56419
+INFO: [Common 17-1381] The checkpoint '/home/poy/fpga_transformer/synth_results/transformer_post_synth.dcp' has been generated.
+# puts "Synthesis complete: $top on $part, clock target $period ns"
+Synthesis complete: Transformer_Block_Top on xc7a35tcpg236-1, clock target 10.0 ns
+# puts "Reports and checkpoint: $out"
+Reports and checkpoint: /home/poy/fpga_transformer/synth_results
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 10:52:26 2026...

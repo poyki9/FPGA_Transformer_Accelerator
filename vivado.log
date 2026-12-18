@@ -1,0 +1,81 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 08-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Dec 18 08:24:27 2026
+# Process ID         : 3770729
+# Current directory  : /home/poy/fpga_transformer
+# Command line       : vivado -mode tcl
+# Log file           : /home/poy/fpga_transformer/vivado.log
+# Journal file       : /home/poy/fpga_transformer/vivado.jou
+# Running On         : kids-playground
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
+# CPU Frequency      : 5533.289 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 64948 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 73538 MB
+# Available Virtual  : 59293 MB
+#-----------------------------------------------------------
+open_checkpoint impl_results/transformer_post_route.dcp
+Command: open_checkpoint impl_results/transformer_post_route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 1454.324 ; gain = 7.938 ; free physical = 18043 ; free virtual = 56266
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1875.414 ; gain = 0.000 ; free physical = 17675 ; free virtual = 55898
+INFO: [Netlist 29-17] Analyzing 1335 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1976.039 ; gain = 5.000 ; free physical = 17550 ; free virtual = 55773
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2529.953 ; gain = 0.000 ; free physical = 17019 ; free virtual = 55242
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2529.953 ; gain = 0.000 ; free physical = 17019 ; free virtual = 55242
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2529.953 ; gain = 0.000 ; free physical = 17019 ; free virtual = 55242
+Read placeStorage: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.17 . Memory (MB): peak = 2552.031 ; gain = 22.078 ; free physical = 17011 ; free virtual = 55234
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2552.031 ; gain = 0.000 ; free physical = 17011 ; free virtual = 55234
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2552.031 ; gain = 0.000 ; free physical = 17003 ; free virtual = 55226
+Read Physdb Files: Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.23 . Memory (MB): peak = 2552.031 ; gain = 22.078 ; free physical = 17003 ; free virtual = 55226
+Restored from archive | CPU: 0.340000 secs | Memory: 18.025093 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.25 . Memory (MB): peak = 2552.031 ; gain = 28.016 ; free physical = 17003 ; free virtual = 55226
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2552.031 ; gain = 0.000 ; free physical = 16995 ; free virtual = 55218
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2026.1 (64-bit) build 6511674
+open_checkpoint: Time (s): cpu = 00:00:09 ; elapsed = 00:00:05 . Memory (MB): peak = 2552.066 ; gain = 1110.648 ; free physical = 16995 ; free virtual = 55218
+checkpoint_transformer_post_route
+report_route_status
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :       29413 :
+       # of nets not needing routing.......... :       10627 :
+           # of internally routed nets........ :        9407 :
+           # of implicitly routed ports....... :        1220 :
+       # of routable nets..................... :       18786 :
+           # of fully routed nets............. :       18786 :
+       # of nets with routing errors.......... :           0 :
+   ------------------------------------------- : ----------- :
+
+report_timing_summary -report_unconstrained -check_timing_verbose -file impl_results/timing_coverage.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+exit
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 18 08:25:51 2026...
